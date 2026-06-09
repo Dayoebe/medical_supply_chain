@@ -1,0 +1,14 @@
+[90m= [39m[
+    [32m"[39m[32mid[39m[32m"[39m,
+    [32m"[39m[32morganization_id[39m[32m"[39m,
+    [32m"[39m[32mname[39m[32m"[39m,
+    [32m"[39m[32memail[39m[32m"[39m,
+    [32m"[39m[32memail_verified_at[39m[32m"[39m,
+    [32m"[39m[32mpassword[39m[32m"[39m,
+    [32m"[39m[32mremember_token[39m[32m"[39m,
+    [32m"[39m[32mtwo_factor_secret[39m[32m"[39m,
+    [32m"[39m[32mtwo_factor_recovery_codes[39m[32m"[39m,
+    [32m"[39m[32mtwo_factor_confirmed_at[39m[32m"[39m,
+    [32m"[39m[32mcreated_at[39m[32m"[39m,
+    [32m"[39m[32mupdated_at[39m[32m"[39m,
+  ]
