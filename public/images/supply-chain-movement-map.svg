@@ -1,0 +1,42 @@
+<svg width="1200" height="820" viewBox="0 0 1200 820" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Supply chain movement map product visual">
+  <rect width="1200" height="820" rx="34" fill="#F5F3EA"/>
+  <rect x="58" y="58" width="1084" height="704" rx="30" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="2"/>
+  <rect x="98" y="100" width="276" height="620" rx="22" fill="#09090B"/>
+  <rect x="130" y="136" width="156" height="18" rx="9" fill="#FFFFFF"/>
+  <rect x="130" y="174" width="194" height="10" rx="5" fill="#71717A"/>
+  <rect x="130" y="226" width="196" height="74" rx="16" fill="#CFFAFE"/>
+  <rect x="154" y="252" width="96" height="12" rx="6" fill="#075985"/>
+  <rect x="154" y="272" width="140" height="8" rx="4" fill="#0E7490"/>
+  <rect x="130" y="322" width="196" height="74" rx="16" fill="#FEF3C7"/>
+  <rect x="154" y="348" width="112" height="12" rx="6" fill="#92400E"/>
+  <rect x="154" y="368" width="124" height="8" rx="4" fill="#B45309"/>
+  <rect x="130" y="418" width="196" height="74" rx="16" fill="#FFE4E6"/>
+  <rect x="154" y="444" width="104" height="12" rx="6" fill="#9F1239"/>
+  <rect x="154" y="464" width="138" height="8" rx="4" fill="#BE123C"/>
+  <rect x="130" y="548" width="96" height="46" rx="12" fill="#06B6D4"/>
+  <rect x="238" y="548" width="88" height="46" rx="12" fill="#FCD34D"/>
+  <rect x="440" y="126" width="604" height="548" rx="26" fill="#FAFAF9"/>
+  <path d="M534 522C627 395 735 462 833 323C883 252 935 224 1006 224" stroke="#06B6D4" stroke-width="10" stroke-linecap="round"/>
+  <path d="M534 522C650 575 746 571 842 516C906 478 958 478 1006 516" stroke="#FCD34D" stroke-width="10" stroke-linecap="round"/>
+  <path d="M534 522C650 498 713 370 798 378C873 385 928 420 1006 374" stroke="#F43F5E" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="534" cy="522" r="52" fill="#09090B"/>
+  <circle cx="534" cy="522" r="26" fill="#06B6D4"/>
+  <circle cx="798" cy="378" r="44" fill="#FFFFFF" stroke="#F43F5E" stroke-width="10"/>
+  <circle cx="842" cy="516" r="44" fill="#FFFFFF" stroke="#FCD34D" stroke-width="10"/>
+  <circle cx="1006" cy="224" r="50" fill="#FFFFFF" stroke="#06B6D4" stroke-width="10"/>
+  <circle cx="1006" cy="374" r="50" fill="#FFFFFF" stroke="#F43F5E" stroke-width="10"/>
+  <circle cx="1006" cy="516" r="50" fill="#FFFFFF" stroke="#FCD34D" stroke-width="10"/>
+  <rect x="482" y="594" width="150" height="52" rx="14" fill="#09090B"/>
+  <rect x="506" y="613" width="94" height="12" rx="6" fill="#FFFFFF"/>
+  <rect x="720" y="294" width="158" height="54" rx="14" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="2"/>
+  <rect x="744" y="315" width="96" height="12" rx="6" fill="#09090B"/>
+  <rect x="744" y="333" width="60" height="8" rx="4" fill="#A1A1AA"/>
+  <rect x="754" y="580" width="176" height="54" rx="14" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="2"/>
+  <rect x="778" y="601" width="106" height="12" rx="6" fill="#09090B"/>
+  <rect x="778" y="619" width="88" height="8" rx="4" fill="#A1A1AA"/>
+  <rect x="920" y="112" width="176" height="48" rx="14" fill="#09090B"/>
+  <rect x="944" y="130" width="112" height="12" rx="6" fill="#FFFFFF"/>
+  <rect x="890" y="676" width="154" height="44" rx="12" fill="#ECFDF5"/>
+  <rect x="914" y="692" width="94" height="12" rx="6" fill="#047857"/>
+  <path d="M440 126h604v548H440z" stroke="#E4E4E7" stroke-width="2"/>
+</svg>

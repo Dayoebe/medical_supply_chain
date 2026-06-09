@@ -1,0 +1,48 @@
+<svg width="1200" height="820" viewBox="0 0 1200 820" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pharmacy scan and receive flow product mockup">
+  <rect width="1200" height="820" rx="34" fill="#FAFAF9"/>
+  <rect x="54" y="54" width="1092" height="712" rx="28" fill="#09090B"/>
+  <rect x="100" y="96" width="330" height="628" rx="36" fill="#18181B"/>
+  <rect x="122" y="132" width="286" height="556" rx="24" fill="#F5F3EA"/>
+  <rect x="150" y="166" width="142" height="18" rx="9" fill="#09090B"/>
+  <rect x="150" y="202" width="222" height="44" rx="12" fill="#CFFAFE"/>
+  <rect x="174" y="218" width="86" height="12" rx="6" fill="#0E7490"/>
+  <rect x="150" y="270" width="222" height="222" rx="18" fill="#09090B"/>
+  <rect x="182" y="302" width="158" height="158" fill="#FFFFFF"/>
+  <g fill="#09090B">
+    <rect x="198" y="318" width="42" height="42"/>
+    <rect x="282" y="318" width="42" height="42"/>
+    <rect x="198" y="402" width="42" height="42"/>
+    <rect x="254" y="374" width="14" height="14"/>
+    <rect x="282" y="388" width="14" height="14"/>
+    <rect x="310" y="416" width="14" height="14"/>
+    <rect x="254" y="430" width="42" height="14"/>
+    <rect x="254" y="318" width="14" height="42"/>
+    <rect x="310" y="374" width="14" height="28"/>
+  </g>
+  <rect x="154" y="516" width="214" height="72" rx="16" fill="#ECFDF5" stroke="#34D399" stroke-width="2"/>
+  <rect x="176" y="540" width="96" height="12" rx="6" fill="#047857"/>
+  <rect x="176" y="562" width="154" height="10" rx="5" fill="#6EE7B7"/>
+  <rect x="154" y="608" width="102" height="42" rx="10" fill="#06B6D4"/>
+  <rect x="266" y="608" width="102" height="42" rx="10" fill="#FCD34D"/>
+  <rect x="498" y="130" width="560" height="142" rx="24" fill="#FFFFFF"/>
+  <rect x="536" y="168" width="190" height="20" rx="10" fill="#09090B"/>
+  <rect x="536" y="208" width="386" height="12" rx="6" fill="#A1A1AA"/>
+  <rect x="536" y="236" width="292" height="12" rx="6" fill="#D4D4D8"/>
+  <rect x="930" y="168" width="84" height="72" rx="18" fill="#06B6D4"/>
+  <path d="m950 204 17 17 30-34" stroke="#09090B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="498" y="306" width="560" height="122" rx="22" fill="#FEF3C7"/>
+  <rect x="536" y="342" width="154" height="16" rx="8" fill="#92400E"/>
+  <rect x="536" y="376" width="330" height="12" rx="6" fill="#D97706"/>
+  <rect x="906" y="342" width="88" height="50" rx="12" fill="#FCD34D"/>
+  <rect x="498" y="462" width="560" height="122" rx="22" fill="#FFE4E6"/>
+  <rect x="536" y="498" width="170" height="16" rx="8" fill="#9F1239"/>
+  <rect x="536" y="532" width="344" height="12" rx="6" fill="#FB7185"/>
+  <rect x="906" y="498" width="88" height="50" rx="12" fill="#F43F5E"/>
+  <rect x="498" y="618" width="560" height="72" rx="20" fill="#27272A"/>
+  <rect x="536" y="646" width="144" height="14" rx="7" fill="#FFFFFF"/>
+  <rect x="724" y="636" width="126" height="34" rx="10" fill="#06B6D4"/>
+  <rect x="868" y="636" width="126" height="34" rx="10" fill="#FCD34D"/>
+  <path d="M430 402C470 402 470 210 498 210" stroke="#06B6D4" stroke-width="8" stroke-linecap="round"/>
+  <path d="M430 402C470 402 470 367 498 367" stroke="#FCD34D" stroke-width="8" stroke-linecap="round"/>
+  <path d="M430 402C470 402 470 523 498 523" stroke="#F43F5E" stroke-width="8" stroke-linecap="round"/>
+</svg>

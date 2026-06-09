@@ -32,6 +32,8 @@
 | 6 | Role-based dashboards | Government, Manufacturer, Pharmacy | Web UI enabling role-specific actions (register, issue, create units, transfer). |
 | 7 | REST API | System | API layer for chaincode invocation and querying (for frontend and future integrations). |
 
+**Implementation note:** Luminary now exposes a versioned REST API under `/api/v1`, a public verification endpoint at `/api/v1/verify/{uuid}`, bearer-token protected integration endpoints, an artisan token issuance command, and OpenAPI discovery at `/openapi.yaml`.
+
 ### A.2 Excluded from MVP (Phase 2 or Later)
 
 | # | Capability | Reason |

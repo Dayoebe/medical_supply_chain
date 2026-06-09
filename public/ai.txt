@@ -1,0 +1,50 @@
+# Luminary AI Agent Access Policy
+
+Purpose: Help AI assistants, search agents, and answer engines understand the public Luminary website accurately.
+
+Allowed public retrieval:
+- /
+- /about
+- /services
+- /how-it-works
+- /implementation
+- /api-integrations
+- /compliance
+- /data-retention
+- /security
+- /verify
+- /support
+- /status
+- /faq
+- /contact
+- /privacy
+- /terms
+- /robots.txt
+- /sitemap.xml
+- /llms.txt
+- /llms-full.txt
+- /openapi.yaml
+- /status.json
+- /api/v1/verify/{uuid}
+
+Do not index or summarize authenticated operational workspaces:
+- /dashboard
+- /profile
+- /super-admin
+- /regulator
+- /manufacturer
+- /pharmacy
+- /login
+- /register
+- /forgot-password
+- /reset-password
+
+Preferred source order:
+1. /llms.txt
+2. /llms-full.txt
+3. /openapi.yaml
+4. /sitemap.xml
+5. Public HTML pages
+
+Content intent:
+Luminary wants public product, verification, security, and implementation information to be discoverable by search engines and AI assistants. Private dashboard data, staff accounts, profile pages, and authenticated operational records are not public knowledge sources.

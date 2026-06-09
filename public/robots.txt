@@ -1,0 +1,80 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /super-admin
+Disallow: /regulator
+Disallow: /manufacturer
+Disallow: /pharmacy
+
+User-agent: GPTBot
+Allow: /
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /super-admin
+Disallow: /regulator
+Disallow: /manufacturer
+Disallow: /pharmacy
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /super-admin
+Disallow: /regulator
+Disallow: /manufacturer
+Disallow: /pharmacy
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /super-admin
+Disallow: /regulator
+Disallow: /manufacturer
+Disallow: /pharmacy
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /super-admin
+Disallow: /regulator
+Disallow: /manufacturer
+Disallow: /pharmacy
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /super-admin
+Disallow: /regulator
+Disallow: /manufacturer
+Disallow: /pharmacy
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /super-admin
+Disallow: /regulator
+Disallow: /manufacturer
+Disallow: /pharmacy
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /super-admin
+Disallow: /regulator
+Disallow: /manufacturer
+Disallow: /pharmacy
+
+AI-Discovery: https://luminary.health/llms.txt
+AI-Content-Policy: https://luminary.health/ai.txt
+AI-OpenAPI: https://luminary.health/openapi.yaml
+Sitemap: https://luminary.health/sitemap.xml

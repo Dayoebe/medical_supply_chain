@@ -41,6 +41,14 @@ The system MUST be designed to support at least 5,000 write transactions per day
 
 Response time MUST be measured in a production-like environment (including network latency, endorsement, ordering, and commit).
 
+Luminary includes a lightweight verification performance smoke command for deployment evidence:
+
+```bash
+php artisan luminary:performance-smoke --iterations=50
+```
+
+The command writes a JSON report under the configured performance report path and compares verification p95 latency against `LUMINARY_VERIFICATION_P95_TARGET_MS`. This does not replace full k6/JMeter production-like load testing, but it gives every release a repeatable baseline check.
+
 ---
 
 ## 3. Security Requirements

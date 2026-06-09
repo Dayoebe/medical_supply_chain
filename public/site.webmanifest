@@ -1,0 +1,58 @@
+{
+    "name": "Luminary",
+    "short_name": "Luminary",
+    "description": "Medical supply intelligence, traceability, and public verification platform.",
+    "id": "/",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "display_override": ["standalone", "minimal-ui", "browser"],
+    "background_color": "#fafaf9",
+    "theme_color": "#09090b",
+    "categories": ["health", "business", "productivity"],
+    "icons": [
+        {
+            "src": "/favicon.svg",
+            "sizes": "64x64",
+            "type": "image/svg+xml"
+        },
+        {
+            "src": "/icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "/icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "/icons/maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "/icons/maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ],
+    "shortcuts": [
+        {
+            "name": "Verify Medicine",
+            "short_name": "Verify",
+            "description": "Scan or enter a medicine UUID.",
+            "url": "/verify",
+            "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+        },
+        {
+            "name": "Plan Deployment",
+            "short_name": "Contact",
+            "description": "Contact the implementation team.",
+            "url": "/contact",
+            "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+        }
+    ]
+}

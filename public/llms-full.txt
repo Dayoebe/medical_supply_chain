@@ -1,0 +1,95 @@
+# Luminary Full AI-Readable Brief
+
+## Organization
+
+Luminary builds medical supply chain intelligence for accountable healthcare markets. The platform is designed for regulatory programs, national rollouts, private medicine distribution networks, API integrations, and public authenticity checks.
+
+## Audience
+
+Luminary serves four main groups:
+
+- Regulators: approve organizations, register medicines, issue licenses, monitor verification activity, inspect audit logs, and manage recalls.
+- Licensed manufacturers: create compliant batches, generate UUID medicine units, produce QR labels, and transfer stock to approved pharmacies.
+- Pharmacies: accept incoming transfers, verify stock, dispense units, and report suspicious medicines.
+- Citizens: scan or enter a UUID on a public page to verify medicine authenticity without logging in.
+
+## Product Summary
+
+The system creates a controlled operational record for each medicine unit. A unit is tied to drug master data, a manufacturer, a batch, an expiry date, a current owner, a status, transfer history, and verification logs. Public verification can return severity states such as Genuine, Expired, Recalled, Suspicious, Already dispensed, or Not found.
+
+## API and Machine-Readable Endpoints
+
+- https://luminary.health/openapi.yaml - OpenAPI 3.1 contract for the integration REST API.
+- https://luminary.health/api/openapi.yaml - same OpenAPI contract under the API prefix.
+- https://luminary.health/api/v1/verify/{uuid} - public JSON verification endpoint.
+- https://luminary.health/status.json - machine-readable operational status snapshot.
+- Authenticated `/api/v1` integration endpoints use bearer tokens issued through `php artisan luminary:api-token`.
+
+## Public Verification
+
+The public verification page is available at:
+
+- https://luminary.health/verify
+- https://luminary.health/verify/{uuid}
+
+It supports manual UUID entry and QR scanning from the device camera. It shows:
+
+- Verification status
+- What the result means
+- Recommended action
+- Registry match signal
+- Batch expiry signal
+- Movement trail availability
+- Medicine name and generic details
+- Manufacturer and batch number
+- Expiry date
+- Current owner/status
+- Movement history
+- Printable verification certificate for registered units
+
+## Status Meanings
+
+- Genuine: the unit exists in the registry and passed current expiry, recall, and suspicious-status checks.
+- Expired: the batch expiry date has passed or the unit has been marked expired; it should not be dispensed.
+- Recalled: the unit or batch has been recalled; it should be removed from circulation and handled under recall procedure.
+- Suspicious: the unit has been flagged for investigation; it should not be dispensed until reviewed.
+- Already dispensed: the unit has already been recorded as sold or dispensed; repeated presentation should be escalated.
+- Not found: no matching UUID exists for the submitted code.
+
+## Public Site Map
+
+- https://luminary.health/ - overview and positioning
+- https://luminary.health/about - purpose, stakeholders, and operating principles
+- https://luminary.health/services - lifecycle capability list
+- https://luminary.health/how-it-works - operational workflow
+- https://luminary.health/implementation - phased implementation model, readiness criteria, and rollout owners
+- https://luminary.health/api-integrations - REST API, OpenAPI, ERP, warehouse, identity, reporting, analytics, and ledger integration planning
+- https://luminary.health/compliance - compliance evidence, governance, audit, and recall posture
+- https://luminary.health/data-retention - retention categories and policy guidance
+- https://luminary.health/security - controls, audit posture, and compliance considerations
+- https://luminary.health/verify - public medicine verification
+- https://luminary.health/support - production support model and severity guidance
+- https://luminary.health/status - live operational readiness checks and incident communication links
+- https://luminary.health/faq - common questions
+- https://luminary.health/contact - implementation inquiries
+- https://luminary.health/privacy - privacy policy
+- https://luminary.health/terms - terms of use
+
+## Private Areas Not For Indexing
+
+The following surfaces are private operational areas:
+
+- /dashboard
+- /profile
+- /super-admin
+- /regulator
+- /manufacturer
+- /pharmacy
+- /login
+- /register
+- /forgot-password
+- /reset-password
+
+## Deployment Notes
+
+For production launch, configure the final public domain, submit the sitemap in Google Search Console and Bing Webmaster Tools, keep HTTPS enabled, connect `LUMINARY_MONITORING_URL`, run scheduled backups, run backup verification, run the performance smoke command, and verify that browser install prompts work after deployment.

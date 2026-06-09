@@ -1,0 +1,359 @@
+openapi: 3.1.0
+info:
+  title: Luminary Integration API
+  version: 1.0.0
+  summary: External REST API for medicine traceability integrations.
+  description: >
+    Luminary exposes a versioned REST API for verification, regulatory setup,
+    license issuance, batch creation, UUID unit generation, custody movement,
+    pharmacy receiving, dispensing, and audit export integrations.
+servers:
+  - url: https://luminary.health/api/v1
+    description: Production
+  - url: /api/v1
+    description: Same-origin deployment
+security:
+  - bearerAuth: []
+tags:
+  - name: Verification
+  - name: Organizations
+  - name: Drug Types
+  - name: Licenses
+  - name: Batches
+  - name: Units
+  - name: Transfers
+  - name: Audit
+paths:
+  /verify/{uuid}:
+    get:
+      tags: [Verification]
+      security: []
+      summary: Publicly verify a medicine unit UUID.
+      parameters:
+        - $ref: '#/components/parameters/Uuid'
+      responses:
+        '200':
+          description: Verification result.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VerificationResult'
+  /organizations:
+    get:
+      tags: [Organizations]
+      summary: List organizations visible to the token owner.
+      parameters:
+        - $ref: '#/components/parameters/PerPage'
+        - name: type
+          in: query
+          schema: { type: string, enum: [regulator, manufacturer, pharmacy] }
+        - name: status
+          in: query
+          schema: { type: string, enum: [pending, approved, rejected, suspended] }
+      responses:
+        '200': { $ref: '#/components/responses/PaginatedOrganizations' }
+    post:
+      tags: [Organizations]
+      summary: Register an organization for review.
+      security:
+        - bearerAuth: [organizations:write]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrganizationInput'
+      responses:
+        '201': { $ref: '#/components/responses/OrganizationCreated' }
+  /drug-types:
+    get:
+      tags: [Drug Types]
+      summary: List registered drug types.
+      parameters:
+        - $ref: '#/components/parameters/PerPage'
+        - name: status
+          in: query
+          schema: { type: string, enum: [active, inactive] }
+      responses:
+        '200': { $ref: '#/components/responses/PaginatedDrugTypes' }
+    post:
+      tags: [Drug Types]
+      summary: Create a regulated drug type.
+      security:
+        - bearerAuth: [drug-types:write]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DrugTypeInput'
+      responses:
+        '201': { $ref: '#/components/responses/DrugTypeCreated' }
+  /licenses:
+    get:
+      tags: [Licenses]
+      summary: List issued licenses.
+      parameters:
+        - $ref: '#/components/parameters/PerPage'
+        - name: status
+          in: query
+          schema: { type: string, enum: [active, revoked, expired] }
+        - name: organization_id
+          in: query
+          schema: { type: integer }
+      responses:
+        '200': { $ref: '#/components/responses/PaginatedLicenses' }
+    post:
+      tags: [Licenses]
+      summary: Issue a manufacturing or dispensing license.
+      security:
+        - bearerAuth: [licenses:write]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LicenseInput'
+      responses:
+        '201': { $ref: '#/components/responses/LicenseCreated' }
+  /batches:
+    get:
+      tags: [Batches]
+      summary: List batches.
+      parameters:
+        - $ref: '#/components/parameters/PerPage'
+        - name: status
+          in: query
+          schema: { type: string }
+      responses:
+        '200': { $ref: '#/components/responses/PaginatedBatches' }
+    post:
+      tags: [Batches]
+      summary: Create a licensed manufacturer batch.
+      security:
+        - bearerAuth: [batches:write]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BatchInput'
+      responses:
+        '201': { $ref: '#/components/responses/BatchCreated' }
+  /batches/{batch}/units:
+    post:
+      tags: [Units]
+      summary: Generate UUID medicine units for a batch.
+      security:
+        - bearerAuth: [units:write]
+      parameters:
+        - name: batch
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [count]
+              properties:
+                count: { type: integer, minimum: 1, maximum: 1000 }
+      responses:
+        '201':
+          description: Generated units.
+  /units:
+    get:
+      tags: [Units]
+      summary: List medicine units visible to the token owner.
+      parameters:
+        - $ref: '#/components/parameters/PerPage'
+        - name: status
+          in: query
+          schema: { type: string }
+      responses:
+        '200': { $ref: '#/components/responses/PaginatedUnits' }
+  /units/{uuid}:
+    get:
+      tags: [Units]
+      summary: Get one medicine unit by UUID.
+      parameters:
+        - $ref: '#/components/parameters/Uuid'
+      responses:
+        '200':
+          description: Medicine unit.
+  /units/{uuid}/dispense:
+    post:
+      tags: [Transfers]
+      summary: Mark a pharmacy-owned unit as dispensed or sold.
+      security:
+        - bearerAuth: [transfers:write]
+      parameters:
+        - $ref: '#/components/parameters/Uuid'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                recipient_name: { type: string, maxLength: 255 }
+      responses:
+        '200':
+          description: Dispensing transfer record.
+  /transfers:
+    get:
+      tags: [Transfers]
+      summary: List custody transfers visible to the token owner.
+      parameters:
+        - $ref: '#/components/parameters/PerPage'
+        - name: status
+          in: query
+          schema: { type: string, enum: [pending, accepted, rejected] }
+      responses:
+        '200': { $ref: '#/components/responses/PaginatedTransfers' }
+  /transfers/pharmacy:
+    post:
+      tags: [Transfers]
+      summary: Initiate a transfer from manufacturer stock to an approved pharmacy.
+      security:
+        - bearerAuth: [transfers:write]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [medicine_unit_uuid, to_organization_id]
+              properties:
+                medicine_unit_uuid: { type: string, format: uuid }
+                to_organization_id: { type: integer }
+      responses:
+        '201':
+          description: Created transfer.
+  /transfers/{transfer}/accept:
+    post:
+      tags: [Transfers]
+      summary: Accept a pending transfer sent to the token owner's pharmacy.
+      security:
+        - bearerAuth: [transfers:write]
+      parameters:
+        - name: transfer
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Accepted transfer.
+  /transfers/{transfer}/reject:
+    post:
+      tags: [Transfers]
+      summary: Reject a pending transfer sent to the token owner's pharmacy.
+      security:
+        - bearerAuth: [transfers:write]
+      parameters:
+        - name: transfer
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Rejected transfer.
+  /audit/activity:
+    get:
+      tags: [Audit]
+      summary: List audit activity for regulator or super admin integrations.
+      security:
+        - bearerAuth: [audit:read]
+      parameters:
+        - $ref: '#/components/parameters/PerPage'
+      responses:
+        '200':
+          description: Paginated audit activity.
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: Luminary API token
+  parameters:
+    Uuid:
+      name: uuid
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    PerPage:
+      name: per_page
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 100, default: 25 }
+  responses:
+    PaginatedOrganizations:
+      description: Paginated organization list.
+    OrganizationCreated:
+      description: Organization created.
+    PaginatedDrugTypes:
+      description: Paginated drug type list.
+    DrugTypeCreated:
+      description: Drug type created.
+    PaginatedLicenses:
+      description: Paginated license list.
+    LicenseCreated:
+      description: License created.
+    PaginatedBatches:
+      description: Paginated batch list.
+    BatchCreated:
+      description: Batch created.
+    PaginatedUnits:
+      description: Paginated medicine unit list.
+    PaginatedTransfers:
+      description: Paginated transfer list.
+  schemas:
+    VerificationResult:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            uuid: { type: string, format: uuid }
+            status: { type: string, enum: [genuine, expired, recalled, suspicious, sold, not_found] }
+            message: { type: string }
+            checked_at: { type: string, format: date-time }
+            unit: { type: object, nullable: true }
+    OrganizationInput:
+      type: object
+      required: [name, type]
+      properties:
+        name: { type: string, maxLength: 255 }
+        type: { type: string, enum: [regulator, manufacturer, pharmacy] }
+        address: { type: string, maxLength: 2000 }
+        phone: { type: string, maxLength: 255 }
+        email: { type: string, format: email, maxLength: 255 }
+        status: { type: string, enum: [pending, approved, rejected, suspended] }
+    DrugTypeInput:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string, maxLength: 255 }
+        generic_name: { type: string, maxLength: 255 }
+        dosage_form: { type: string, maxLength: 255 }
+        strength: { type: string, maxLength: 255 }
+        description: { type: string, maxLength: 2000 }
+        status: { type: string, enum: [active, inactive] }
+    LicenseInput:
+      type: object
+      required: [organization_id, drug_type_id, license_type, expires_at]
+      properties:
+        organization_id: { type: integer }
+        drug_type_id: { type: integer }
+        license_number: { type: string, maxLength: 255 }
+        license_type: { type: string, maxLength: 255 }
+        expires_at: { type: string, format: date }
+    BatchInput:
+      type: object
+      required: [drug_type_id, batch_number, manufacture_date, expiry_date, quantity]
+      properties:
+        drug_type_id: { type: integer }
+        batch_number: { type: string, maxLength: 255 }
+        manufacture_date: { type: string, format: date }
+        expiry_date: { type: string, format: date }
+        quantity: { type: integer, minimum: 1, maximum: 10000 }

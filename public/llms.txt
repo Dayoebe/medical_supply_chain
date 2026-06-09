@@ -1,0 +1,45 @@
+# Luminary
+
+> Medical supply chain intelligence for regulators, licensed manufacturers, pharmacies, and citizens who need medicine authenticity verification.
+
+Luminary is a production-oriented medicine traceability web application. It supports product registration, organization approval, licensing, batch creation, UUID medicine units, QR verification, custody transfer, pharmacy receiving, recalls, suspicious reporting, audit trails, and public authenticity checks.
+
+## Primary Pages
+
+- [Homepage](https://luminary.health/) - overview of the platform, stakeholders, implementation path, and product visuals.
+- [Services](https://luminary.health/services) - lifecycle services for drug registration, licensing, batch control, UUID units, transfers, recalls, and verification.
+- [How It Works](https://luminary.health/how-it-works) - operational flow from license approval to public verification.
+- [Implementation](https://luminary.health/implementation) - rollout phases, implementation owners, pilot readiness, and production acceptance criteria.
+- [API Integrations](https://luminary.health/api-integrations) - REST API and integration guidance for ERP, warehouse, identity, reporting, analytics, and ledger anchoring.
+- [OpenAPI Contract](https://luminary.health/openapi.yaml) - machine-readable API contract for Luminary integration endpoints.
+- [Compliance](https://luminary.health/compliance) - role governance, license control, audit evidence, recall response, and verification record posture.
+- [Data Retention](https://luminary.health/data-retention) - retention principles for traceability records, audit events, verification logs, staff accounts, and contact inquiries.
+- [Security](https://luminary.health/security) - authorization model, audit logging, event hashes, and deployment posture.
+- [Public Verification](https://luminary.health/verify) - scan or enter a UUID to check medicine authenticity, expiry, recall status, ownership, and movement history.
+- [Support](https://luminary.health/support) - support severity model and production support request guidance.
+- [Status](https://luminary.health/status) - live application-level operational checks for public verification, API readiness, storage, cache, mail, queue configuration, and monitoring setup.
+- [Status JSON](https://luminary.health/status.json) - machine-readable operational status snapshot.
+- [FAQ](https://luminary.health/faq) - common questions about verification, blockchain dependency, licensing, transfers, and recalls.
+- [Contact](https://luminary.health/contact) - implementation and rollout inquiries.
+
+## Core Capabilities
+
+- Regulator-controlled drug registration, organization approval, and license issuance.
+- Manufacturer batch creation and UUID/QR unit generation under active license rules.
+- Pharmacy receiving, stock verification, dispensing, and suspicious report workflows.
+- Public no-login medicine verification with status severity and movement history.
+- REST API at `/api/v1` with bearer-token protected integration endpoints and public verification at `/api/v1/verify/{uuid}`.
+- Audit logs and SHA-256 event hashes for review and future ledger anchoring.
+- Installable web app experience from the browser with an offline fallback screen.
+
+## Public Discovery Files
+
+- [Sitemap](https://luminary.health/sitemap.xml)
+- [Robots policy](https://luminary.health/robots.txt)
+- [Full AI-readable brief](https://luminary.health/llms-full.txt)
+- [AI agent access policy](https://luminary.health/ai.txt)
+- [OpenAPI](https://luminary.health/openapi.yaml)
+
+## Indexing Guidance
+
+Public marketing and verification pages are suitable for search and AI-agent retrieval. Authenticated dashboards, staff workspaces, profile screens, and auth flows are private operational surfaces and should not be indexed.
